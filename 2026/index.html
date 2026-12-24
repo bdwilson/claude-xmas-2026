@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carol Street</title>
+<meta name="claude:search" content="A musical street in the snow: a step sequencer and music box where every lit window is a note and a night tram rings them as it passes. Pick a traditional Christmas carol, compose a new one, or click windows to write your own and share it as a code. Illustrated winter dusk scene with colourful gabled houses.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="street" tabindex="0" role="application" aria-label="The street. Arrow keys move between windows, Enter lights one, Space starts and stops the tram."></canvas>
+  <header>
+    <h1 id="name">Carol Street</h1>
+    <p id="about">Every lit window is a note. The tram rings them.</p>
+  </header>
+  <p id="say" role="status"></p>
+</main>
+<form id="bar">
+  <button type="button" id="play" class="go">Play</button>
+  <label class="pick"><span>Carol</span><select id="carol"></select></label>
+  <button type="button" id="compose">Compose a new one</button>
+  <fieldset><legend>Light with</legend>
+    <label><input type="radio" name="glass" id="glass-plain" value="1" checked><i class="plain"></i>Candle</label>
+    <label title="Stained glass sounds a semitone higher"><input type="radio" name="glass" id="glass-stained" value="2"><i class="stained"></i>Stained glass</label>
+  </fieldset>
+  <label class="speed"><span>Speed</span><input type="range" id="speed" min="60" max="240" step="2"></label>
+  <button type="button" id="undo" disabled>Undo</button>
+  <button type="button" id="share">Share</button>
+</form>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h2 id="dlg-h">Tune code</h2>
+  <p>This code holds the whole street. Send it to someone, or paste theirs over it and open it.</p>
+  <textarea id="code" rows="5" spellcheck="false" aria-label="Tune code"></textarea>
+  <p id="dlg-say" role="status"></p>
+  <div><button type="button" id="copy" class="go">Copy code</button><button type="button" id="open">Open this code</button><button type="button" id="close">Close</button></div>
+</dialog>
+<script src="music.js"></script>
+<script src="street.js"></script>
+</body>
+</html>
